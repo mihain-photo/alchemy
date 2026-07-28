@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="/styles.css">
+    <style>form{max-width:480px}</style>
+</head>
+<body>
+
+    <header style="display:flex;justify-content:space-between;align-items:center;">
+        <h1>Checkout</h1>
+        <a href="/cart" class="button">Back to Cart</a>
+    </header>
+
+    <main>
+    <form method="post" action="/place-order">
+        <div>
+            <label>First Name</label>
+            <input type="text" name="firstName" placeholder="First Name" required>
+        </div>
+
+        <div>
+            <label>Last Name</label>
+            <input type="text" name="lastName" placeholder="Last Name" required>
+        </div>
+
+        <div>
+            <label>Email/Insta</label>
+            <input type="text" name="email" placeholder="Email or Instagram" required>
+        </div>
+
+        <br>
+        <button type="submit" class="button">Place Order</button>
+    </form>
+    </main>
+
+</body>
+</html>

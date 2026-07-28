@@ -1,0 +1,82 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f4f7f6;
+    background-image: url('Images/bg/bg.jpg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #222;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    border: 1px solid #ddd;
+    padding: 10px;
+    width: 250px;
+    text-align: center;
+}
+
+.thumb {
+    width: 250px;
+    height: 166px;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 8px;
+    display: block;
+}
+
+button {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.button{
+    display:inline-block;padding:8px 12px;background:#1f616c;color:#fff;border-radius:6px;text-decoration:none;border:none;cursor:pointer;font-size:14px
+}
+
+h1, h2, strong, label, p, table{
+    color:#fff;
+}
+
+tr:hover{
+    color:black;
+}
+
+.card{background:#d3eff57a;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.add-form{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px}
+.qty-input{width:60px;padding:6px}
+.lb-close{position:absolute;top:18px;right:20px;background:transparent;color:#fff;border:0;font-size:26px;cursor:pointer}
+
+.thumb{margin:0 auto;display:block}
+
+@media(max-width:600px){
+    .gallery{justify-content:center}
+    .card{width:100%}
+    .thumb{width:100%;height:auto}
+}

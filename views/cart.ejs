@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Cart</title>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .cart-item{display:flex;gap:16px;align-items:center;margin:12px 0}
+        .cart-thumb{width:120px;height:90px;object-fit:cover;border-radius:6px}
+        .cart-actions{display:flex;gap:8px}
+    </style>
+</head>
+<body>
+
+    <header style="display:flex;justify-content:space-between;align-items:center;">
+        <h1>Your Cart</h1>
+        <a href="/" class="button">Back to Gallery</a>
+    </header>
+
+    <main>
+
+    <hr>
+
+    <% if(!cart || cart.length === 0){ %>
+        <p>Your cart is empty.</p>
+    <% } else { %>
+
+        <% cart.forEach(item => { %>
+            <div class="cart-item">
+                <img src="/Images/<%= item.image %>" class="cart-thumb" alt="<%= item.image %>">
+                <div>
+                    <% const base = item.image.replace(/\.[^/.]+$/, ''); const m = base.match(/^(.+?-\d+)/); %>
+                    <p><strong><%= (m ? m[1] : base) %></strong></p>
+                    <div class="cart-actions">
+                        <form method="post" action="/cart/update">
+                            <input type="hidden" name="image" value="<%= item.image %>">
+                            <label>Qty</label>
+                            <input type="number" name="quantity" value="<%= item.quantity %>" min="1">
+                            <button type="submit" class="button">Update</button>
+                        </form>
+
+                        <form method="post" action="/cart/remove">
+                            <input type="hidden" name="image" value="<%= item.image %>">
+                            <button type="submit" class="button">Remove</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <hr>
+        <% }) %>
+
+        <a href="/checkout" class="button">Proceed To Checkout</a>
+
+    <% } %>
+
+    </main>
+
+</body>
+</html>

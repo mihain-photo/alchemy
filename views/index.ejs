@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Alchemy Photo Corner</title>
+    <link rel="stylesheet" type="text/css" href="/styles.css">
+    <script>
+    function showImage(src) {
+        const lightbox = document.getElementById("lightbox");
+        const image = document.getElementById("lightbox-img");
+        image.src = src;
+        lightbox.style.display = "flex";
+    }
+    function closeLightbox(e) {
+        if (e.target.id === 'lightbox' || e.target.id === 'lb-close')
+            document.getElementById("lightbox").style.display = "none";
+    }
+    </script>
+</head>
+<body>
+
+    <header style="display:flex;justify-content:space-between;align-items:center;">
+        <h1>Alchemy Photo Corner</h1>
+        <nav>
+            <a href="/cart" class="button">Cart</a>
+        </nav>
+    </header>
+
+    <main>
+    <div class="gallery">
+        <% images.forEach(img => { %>
+        <div class="card">
+            <img src="/Images/<%= img %>" alt="<%= img %>" class="thumb" onclick="showImage('/Images/<%= img %>')">
+            <% const base = img.replace(/\.[^/.]+$/, ''); const m = base.match(/^(.+?-\d+)/); %>
+            <h4><%= (m ? m[1] : base) %></h4>
+
+            <form method="post" action="/cart/add" class="add-form">
+                <input type="hidden" name="image" value="<%= img %>">
+                <label>Qty</label>
+                <input type="number" name="quantity" min="1" value="1" class="qty-input">
+                <button type="submit" class="button">Add To Cart</button>
+            </form>
+        </div>
+        <% }) %>
+    </div>
+    </main>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+        <button id="lb-close" class="lb-close" onclick="closeLightbox(event)">✕</button>
+        <img id="lightbox-img">
+    </div>
+
+</body>
+</html>
